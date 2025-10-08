@@ -1,0 +1,204 @@
+/* 기본 스타일 초기화 및 폰트 설정 */
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    line-height: 1.7; /* 줄 간격 개선 */
+    background-color: #f0f2f5; /* 배경색 변경 */
+    color: #495057; /* 기본 글자색 변경 */
+    margin: 0;
+    padding: 20px;
+}
+
+/* 전체 컨테이너 */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: transparent; /* 컨테이너 배경은 투명하게 */
+}
+
+/* 헤더: 이름, 직무, 연락처 */
+header {
+    background-color: #ffffff;
+    color: #343a40;
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0 0 5px;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+header p {
+    margin: 5px 0 15px;
+    font-size: 1.2rem;
+    color: #005AAB; /* 포인트 색상 */
+    font-weight: 500;
+}
+
+header .contact-info span {
+    margin: 0 12px;
+    font-size: 0.95rem;
+}
+
+/* 네비게이션 탭 */
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.tab-btn {
+    flex-grow: 1;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: #495057;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn:hover {
+    background-color: #f8f9fa;
+}
+
+.tab-btn.active {
+    color: #005AAB;
+    border-bottom: 3px solid #005AAB;
+}
+
+/* 메인 콘텐츠 영역 */
+main {
+    padding-top: 20px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #343a40;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+}
+
+.content-section h2 svg {
+    width: 28px;
+    height: 28px;
+    margin-right: 12px;
+    color: #005AAB;
+}
+
+.summary {
+    font-size: 1.1rem;
+    color: #495057;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* 카드 디자인 */
+.card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e9ecef;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #005AAB;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.card ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.card li {
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+}
+/* 커스텀 불릿(•) 스타일 */
+.card li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #005AAB;
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.card p {
+    margin: 5px 0;
+}
+.card .project-desc {
+    color: #495057;
+}
+
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    header, nav, main {
+        width: 100%;
+    }
+    header {
+        padding: 25px 20px;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    .contact-info {
+        font-size: 0.9rem;
+    }
+    .contact-info span {
+        display: block;
+        margin: 5px 0;
+    }
+    nav {
+        flex-direction: column;
+    }
+    .tab-btn {
+        border-bottom: 1px solid #e9ecef;
+    }
+    .tab-btn.active {
+        border-bottom: 3px solid #005AAB;
+    }
+}
